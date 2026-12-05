@@ -15,7 +15,7 @@ source.include_exts = py,png,jpg,kv,atlas
 version = 0.1
 
 # Зависимости Python внутри APK
-requirements = python3,kivy
+requirements = python3,kivy,setuptools
 
 # Ориентация экрана (portrait, landscape или all)
 orientation = portrait
