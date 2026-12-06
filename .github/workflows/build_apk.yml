@@ -21,18 +21,20 @@ jobs:
       - name: Install system dependencies for Buildozer
         run: |
           sudo apt-get update
-          sudo apt-get install -y \
-            git zip unzip openjdk-17-jdk python3-pip autoconf libtool pkg-config \
-            zlib1g-dev libncurses-dev cmake libffi-dev libssl-dev automake
+          sudo apt-get install -y git zip unzip openjdk-17-jdk python3-pip autoconf libtool pkg-config zlib1g-dev libncurses-dev cmake libffi-dev libssl-dev automake
 
       - name: Install Buildozer and Cython
         run: |
           pip install --upgrade pip
-          pip install --break-system-packages buildozer cython setuptools wheel
+          pip install --break-system-packages buildozer==1.5.0 cython==0.29.37 setuptools wheel
 
       - name: Build debug APK
         run: |
-          rm -rf ~/.buildozer/android/platform/android-sdk/build-tools
+          yes | buildozer android debug || true
+          SDK_ROOT="$HOME/.buildozer/android/platform/android-sdk"
+          if [ -d "$SDK_ROOT/cmdline-tools/latest/bin" ]; then
+            yes | "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$SDK_ROOT" "platforms;android-33" "build-tools;33.0.2"
+          fi
           buildozer android debug
 
       - name: Upload APK artifact
