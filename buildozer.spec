@@ -36,3 +36,7 @@ log_level = 2
 
 # Показывать предупреждения при запуске от root/в контейнере
 warn_on_root = 1
+android.api = 33
+android.minapi = 21
+android.ndk = 25b
+android.build_tools_version = 33.0.2
