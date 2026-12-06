@@ -35,8 +35,9 @@ android.accept_sdk_license = True
 
 # Показывать предупреждения при запуске от root/в контейнере
 warn_on_root = 1
+android.buildtools_version = 33.0.2
+log_level = 2
+
 android.api = 33
 android.minapi = 21
 android.ndk = 25b
-android.buildtools_version = 33.0.2
-log_level = 2

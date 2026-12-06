@@ -21,21 +21,17 @@ jobs:
       - name: Install system dependencies for Buildozer
         run: |
           sudo apt-get update
-          sudo apt-get install -y git zip unzip openjdk-17-jdk python3-pip autoconf libtool pkg-config zlib1g-dev libncurses-dev cmake libffi-dev libssl-dev automake
+          sudo apt-get install -y git zip unzip openjdk-17-jdk python3-pip autoconf libtool pkg-config zlib1g-dev libncurses-dev cmake libffi-dev libssl-dev automake lld
 
       - name: Install Buildozer and Cython
         run: |
           pip install --upgrade pip
-          pip install --break-system-packages buildozer==1.5.0 cython==0.29.37 setuptools wheel
+          pip install --break-system-packages buildozer==1.5.0 "cython<3.0" setuptools wheel
 
       - name: Build debug APK
         run: |
-          yes | buildozer android debug || true
-          SDK_ROOT="$HOME/.buildozer/android/platform/android-sdk"
-          if [ -d "$SDK_ROOT/cmdline-tools/latest/bin" ]; then
-            yes | "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$SDK_ROOT" "platforms;android-33" "build-tools;33.0.2"
-          fi
-          buildozer android debug
+          set -o pipefail
+          buildozer android debug 2>&1 | tee build.log || { echo "=== ERROR LINES ==="; grep -iE "error:|failed|exception|clang|undefined reference|no such file" build.log | tail -n 40; exit 1; }
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
